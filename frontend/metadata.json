@@ -1,0 +1,7 @@
+{
+  "name": "AgroSegure AI Image Editor",
+  "description": "An AI-powered image editor using Gemini to modify images based on text prompts. Upload an image, describe your desired changes, and let the AI generate a new version within a simulated agricultural tech dashboard.",
+  "requestFramePermissions": [
+    "geolocation"
+  ]
+}

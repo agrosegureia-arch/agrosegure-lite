@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AgroSegure IA Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+      :root {
+        --bg: #212121;
+        --panel: #3c3c3c;
+        --border: #1f2a37;
+        --accent: #16a34a;
+        --text-primary: #e6edf3;
+        --text-muted: #8aa0b3;
+        --ok: #22c55e;
+        --warn: #f59e0b;
+        --danger: #ef4444;
+      }
+      body {
+        background-color: var(--bg);
+        color: var(--text-primary);
+        font-family: 'Inter', sans-serif;
+      }
+      .module-card {
+        background-color: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        transition: transform 0.2s ease-in-out;
+      }
+      .module-card:hover {
+        transform: translateY(-4px);
+      }
+      /* Styles for Collapsible Weather Card */
+      .weather-content {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      .weather-content.open {
+        max-height: 1000px; /* Adjust as needed */
+      }
+       /* Styles for Grafana-like charts */
+      .recharts-tooltip-wrapper {
+        outline: none !important;
+      }
+      .custom-tooltip {
+        background-color: rgba(20, 20, 20, 0.8);
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        padding: 8px 12px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+        font-size: 12px;
+        outline: none;
+      }
+      .tooltip-label {
+        font-weight: 600;
+        margin-bottom: 4px;
+        color: var(--text-primary);
+      }
+      .tooltip-item {
+        color: var(--text-muted);
+      }
+      .tooltip-item span {
+        font-weight: 600;
+        color: var(--text-primary);
+      }
+      /* Fullscreen camera viewer */
+      .fullscreen-viewer {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        background-color: rgba(0, 0, 0, 0.9);
+        z-index: 50;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 2rem;
+        backdrop-filter: blur(8px);
+      }
+    </style>
+    <script type="importmap">
+      {
+        "imports": {
+          "react/": "https://aistudiocdn.com/react@^19.2.0/",
+          "react": "https://aistudiocdn.com/react@^19.2.0",
+          "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+          "@google/genai": "https://aistudiocdn.com/@google/genai@^1.26.0",
+          "recharts": "https://aistudiocdn.com/recharts@^3.3.0"
+        }
+      }
+    </script>
+  <link rel="stylesheet" href="/index.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body>
+  <div id="root"></div>
+  <script type="module" src="/src/index.tsx"></script>
+</body>
+</html>

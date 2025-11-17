@@ -1,0 +1,76 @@
+services:
+  # PostgreSQL Database
+  postgres:
+    image: postgres:15-alpine
+    container_name: agrosegure_postgres
+    environment:
+      POSTGRES_DB: agrosegure
+      POSTGRES_USER: agrosegure
+      POSTGRES_PASSWORD: agrosegure123
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    networks:
+      - agrosegure_network
+    restart: unless-stopped
+
+  # Redis Cache
+  redis:
+    image: redis:7-alpine
+    container_name: agrosegure_redis
+    ports:
+      - "6379:6379"
+    networks:
+      - agrosegure_network
+    restart: unless-stopped
+
+  # Backend Unificado
+  backend:
+    build: ./backend
+    container_name: agrosegure_backend
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - POSTGRES_HOST=postgres
+      - POSTGRES_PORT=5432
+      - POSTGRES_DB=agrosegure
+      - POSTGRES_USER=agrosegure
+      - POSTGRES_PASSWORD=agrosegure123
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+      - JWT_SECRET=agrosegure-lite-secret-change-in-production
+      - MEDIA_PATH=/app/media
+    volumes:
+      - media_data:/app/media
+    depends_on:
+      - postgres
+      - redis
+    networks:
+      - agrosegure_network
+    restart: unless-stopped
+
+  # Frontend
+  frontend:
+    build: ./frontend
+    container_name: agrosegure_frontend
+    ports:
+      - "80:80"
+    environment:
+      - VITE_API_URL=http://localhost:3000
+    depends_on:
+      - backend
+    networks:
+      - agrosegure_network
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+  media_data:
+
+networks:
+  agrosegure_network:
+    driver: bridge
+
